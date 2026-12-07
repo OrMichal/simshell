@@ -1,5 +1,4 @@
-#ifndef STRING_SLICE_LIST_H
-#define STRING_SLICE_LIST_H
+#pragma once
 
 #include "../string-slice/def.h"
 
@@ -19,5 +18,3 @@ void delete_string_slice_list(StringSliceList *list);
 
 __attribute__((visibility("hidden")))
 void string_slice_list_resize(StringSliceList *list);
-
-#endif

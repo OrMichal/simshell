@@ -1,26 +1,35 @@
 #include "def.h"
-#include <math.h>
+#include "../../types/string-slice/def.h"
+#include "../string-slice-array/def.h"
 #include <stdlib.h>
 #include <string.h>
 
+__attribute__((visibility("hidden")))
 inline void string_mut_resize(String *str) {
         str->size <<= 1;
         str->data = (char *)realloc(str->data, str->size);
 }
 
-__attribute__((constructor)) String new_string(const char *str) {
+__attribute__((always_inline, visibility("hidden")))
+inline size_t max(size_t __lhs, size_t __rhs) {
+    return __lhs > __rhs ? __lhs : __rhs;
+}
+
+__attribute__((constructor))
+String new_string(const char *str) {
         String res;
         size_t n = strlen(str);
 
         res.len = n;
-        res.size = fmax(n, STRING_DEFAULT_SIZE) + 1;
+        res.size = max(n, STRING_DEFAULT_SIZE) + 1;
         res.data = (char *)calloc(res.size, sizeof(char));
         (void)memcpy(res.data, str, n);
 
         return res;
 }
 
-__attribute((constructor)) String new_empty_string() {
+__attribute((constructor))
+String new_empty_string() {
         String res;
 
         res.len = 0;
@@ -31,7 +40,8 @@ __attribute((constructor)) String new_empty_string() {
         return res;
 }
 
-__attribute__((destructor)) void delete_mut_string(String *str) {
+__attribute__((destructor))
+void delete_mut_string(String *str) {
         free(str->data);
 }
 
@@ -39,7 +49,7 @@ void string_mut_append(String *str, const char *val) {
         const size_t n = strlen(val);
 
         if (str->len + n >= str->size) {
-                (void)string_mut_resize(str);
+                string_mut_resize(str);
         }
 
         (void)memcpy(str->data + str->len, val, n);

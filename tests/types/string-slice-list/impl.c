@@ -1,9 +1,11 @@
 #include "../../../types/string-slice-array/def.h"
+#include "../../types/string-slice/def.h"
 #include "def.h"
 #include <assert.h>
 #include <string.h>
 
-__attribute__((visibility("hidden"))) void test_string_slice_list() {
+__attribute__((visibility("hidden")))
+void test_string_slice_list() {
         StringSliceList list = new_string_slice_list();
 
         string_slice_list_add(&list, new_string_slice("test"));

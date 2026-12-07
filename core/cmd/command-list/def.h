@@ -1,5 +1,4 @@
-#ifndef CMD_COMMAND_LIST_H
-#define CMD_COMMAND_LIST_H
+#pragma once
 
 #include "../command/def.h"
 #include "../args-list/def.h"
@@ -16,5 +15,3 @@ void delete_mut_command_list(CommandList *self);
 Error command_list_get(const CommandList *self, StringSlice name, Command *res);
 void command_list_mut_add(CommandList *self, Command val);
 void command_list_mut_resize(CommandList *self);
-
-#endif

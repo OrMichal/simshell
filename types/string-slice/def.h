@@ -1,5 +1,4 @@
-#ifndef STRING_H
-#define STRING_H
+#pragma once
 
 #include <stddef.h>
 
@@ -8,7 +7,6 @@ typedef struct {
   char *data;
 } StringSlice;
 
-const StringSlice new_string_slice(const char *str);
-const char *string_slice_get_data(const StringSlice *str);
-
-#endif
+__attribute__((constructor))
+StringSlice new_string_slice(const char *str);
+char *string_slice_get_data(const StringSlice *str);

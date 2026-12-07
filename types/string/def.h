@@ -1,5 +1,4 @@
-#ifndef DSTRING_H
-#define DSTRING_H
+#pragma once
 
 #include <stdlib.h>
 #include "../../types/string-slice/def.h"
@@ -23,9 +22,10 @@ void string_mut_append(String *str, const char *val);
 
 void string_mut_add(String *str, char c);
 
+__attribute__((visibility("hidden")))
+inline void string_mut_resize(String *str);
+
 __attribute__((destructor))
 void delete_mut_string(String *str);
 
 StringSliceList string_split(String *str, char delimiter);
-
-#endif

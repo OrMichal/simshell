@@ -1,6 +1,3 @@
-#ifndef TEST_STRING_SLICE_H
-#define TEST_STRING_SLICE_H
+#pragma once
 
 void test_string_slice_init();
-
-#endif

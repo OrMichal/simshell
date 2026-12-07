@@ -1,5 +1,4 @@
-#ifndef APP_CONTEXT_H
-#define APP_CONTEXT_H
+#pragma once
 #include <stdbool.h>
 
 typedef struct {
@@ -9,5 +8,3 @@ typedef struct {
 
 __attribute__((constructor))
 AppContext default_app_context();
-
-#endif

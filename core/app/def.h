@@ -1,5 +1,4 @@
-#ifndef CORE_APP_H
-#define CORE_APP_H
+#pragma once
 
 #include <stdbool.h>
 #include "../app/app-context/def.h"
@@ -9,5 +8,3 @@ AppContext default_app_ctx();
 
 void app_run(AppContext *ctx);
 CommandList default_command_list();
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef TOKEN_H
-#define TOKEN_H
+#pragma once
 
 #include "../token-type/def.h"
 #include "../../types/string-slice/def.h"
@@ -14,4 +13,3 @@ typedef struct {
 
 const Token new_integer_token(int val);
 const Token new_text_token(StringSlice val);
-#endif

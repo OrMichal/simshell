@@ -1,3 +1,4 @@
+#pragma once
 #include "../../../types/string/def.h"
 
 void test_string_init();
