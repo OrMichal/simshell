@@ -7,8 +7,11 @@
 typedef void (*CmdAction)(AppContext *, ArgsList);
 
 typedef struct {
-  StringSlice name;
+  str name;
   CmdAction action;
+  bool allowed;
 } Command;
 
-const Command new_command(StringSlice name, CmdAction action);
+DEFINE_RESULT_HEADER(Command)
+
+const Command new_command(const char *name, CmdAction action);

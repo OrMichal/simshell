@@ -1,12 +1,17 @@
 #pragma once
 
-#include <stddef.h>
+#include "../../utils/error/def.h"
+#include "../../utils/generators/def.h"
 
 typedef struct {
   size_t length;
   char *data;
-} StringSlice;
+} str;
 
-__attribute__((constructor))
-StringSlice new_string_slice(const char *str);
-char *string_slice_get_data(const StringSlice *str);
+#include "../../utils/result/def.h"
+
+DEFINE_RESULT_HEADER(str)
+
+str new_str(const char *str);
+void delete_str(str *slice);
+str new_str_varg(const char *fmt, ...);

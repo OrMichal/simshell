@@ -4,12 +4,12 @@
 #include <stdlib.h>
 
 typedef struct {
-  StringSlice *data;
+  str *data;
   size_t len;
   size_t size;
 } ArgsList;
 
 ArgsList new_args_list();
-void args_list_mut_add(ArgsList *self, StringSlice slice);
+void args_list_mut_add(ArgsList *self, str slice);
 void delete_mut_args_list(ArgsList *self);
 void args_list_mut_resize(ArgsList *self);

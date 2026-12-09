@@ -8,3 +8,4 @@ AppContext default_app_ctx();
 
 void app_run(AppContext *ctx);
 CommandList default_command_list();
+Result execute(str *input);

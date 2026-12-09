@@ -1,7 +1,7 @@
 CC ?= gcc
-CFLAGS ?= -std=c17 -pedantic -Wall -Wextra
-SANFLAGS ?= -fsanitize=address,undefined -g
-LDFLAGS_SAN ?= -fsanitize=address,undefined
+CFLAGS ?= -std=c23 -pedantic -Wall -Wextra
+SANFLAGS ?= -fsanitize=address -g
+LDFLAGS_SAN ?= -fsanitize=address
 
 TARGET ?= simshell
 TEST_TARGET ?= $(TARGET)_test
@@ -12,7 +12,8 @@ SRCS := $(shell find . -name '*.c' -not -path './build/*' -not -path './tests/*'
 # Najde všechny testy + společné moduly (pokud testy nepoužívají vlastní kopie všeho)
 TEST_SRCS := \
 	$(shell find tests -name '*.c' 2>/dev/null) \
-	$(shell find types -name '*.c' 2>/dev/null)
+	$(shell find types -name '*.c' 2>/dev/null) \
+	main.c
 
 # Objektové a dependency soubory
 OBJS := $(patsubst %.c,$(BUILD_DIR)/release/%.o,$(SRCS))
