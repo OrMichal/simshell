@@ -1,6 +1,5 @@
 #include "def.h"
 #include "../../types/string-slice/def.h"
-#include "../string-slice-array/def.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -69,12 +68,12 @@ void string_mut_add(String *str, char c) {
 }
 
 strList string_split(String *str, char delimiter) {
-    strList slices = NEW_LIST(str);
+    LIST(str) slices = NEW_LIST(str);
 
     String buffer = new_empty_string();
     for (size_t i = 0; i < str->len; i++) {
         if (str->data[i] == delimiter) {
-            string_mut_append(&buffer, new_str(buffer.data).data);
+            string_mut_append(&buffer, new_str(buffer.data).raw);
             continue;
         }
 

@@ -1,15 +1,16 @@
 #include "../../types/string/def.h"
 #include "../../lexer/persers/input/def.h"
 #include "def.h"
+#include "app-context/def.h"
 #include <stdio.h>
 
-Result execute(str *input) {
+Result execute(str *input, AppContext *ctx) {
     RESULT(TokenList) res = tokenize_input(input);
     if (res.err != error_none) {
         return new_result_err(res.err);
     }
 
-
+    return new_result_err(error_none);
 }
 
 void app_run(AppContext *ctx) {

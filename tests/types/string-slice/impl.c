@@ -7,11 +7,11 @@
 void test_string_slice_init() {
     str slice = new_str("testing slice");
 
-    assert(strcmp(slice.data, "testing slice") == 0);
+    assert(strcmp(slice.raw, "testing slice") == 0);
     delete_str(&slice);
 
     slice = new_str_varg("this", " ", " is ", "funny", NULL);
-    assert(strcmp(slice.data, "this  is funny") == 0);
+    assert(strcmp(slice.raw, "this  is funny") == 0);
 
     delete_str(&slice);
 }

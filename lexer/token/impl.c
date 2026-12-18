@@ -2,7 +2,7 @@
 
 #include "def.h"
 
-const Token new_text_token(str val) {
+Token new_text_token(str val) {
     Token t;
 
     t.token_type = token_type_string;
@@ -11,7 +11,7 @@ const Token new_text_token(str val) {
     return (const Token)t;
 }
 
-const Token new_command_token(str val) {
+Token new_command_token(str val) {
     Token t;
 
     t.token_type = token_type_command;
@@ -20,7 +20,7 @@ const Token new_command_token(str val) {
     return (const Token)t;
 }
 
-const Token new_argument_token(str val) {
+Token new_argument_token(str val) {
     Token t;
 
     t.token_type = token_type_argument;
@@ -29,7 +29,7 @@ const Token new_argument_token(str val) {
     return (const Token)t;
 }
 
-const Token new_number_token(int val) {
+Token new_number_token(int val) {
     Token t;
 
     t.token_type = token_type_number;

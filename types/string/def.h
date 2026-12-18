@@ -2,7 +2,6 @@
 
 #include <stdlib.h>
 #include "../../types/string-slice/def.h"
-#include "../../types/string-slice-array/def.h"
 #include "../../utils/error/def.h"
 
 #define STRING_DEFAULT_SIZE 8

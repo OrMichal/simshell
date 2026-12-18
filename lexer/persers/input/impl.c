@@ -1,8 +1,11 @@
 #include "def.h"
 #include <stdio.h>
 
+#include "../../../types/string-slice/def.h"
+
 DEFINE_LIST(Token)
-DEFINE_LIST_HEADER(TokenList)
+DEFINE_RESULT(TokenList)
+DEFINE_RESULT(str)
 
 RESULT(str) read_input() {
     String res = new_empty_string();

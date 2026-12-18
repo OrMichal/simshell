@@ -14,4 +14,4 @@ typedef struct {
 
 DEFINE_RESULT_HEADER(Command)
 
-const Command new_command(const char *name, CmdAction action);
+Command new_command(const char *name, CmdAction action);
