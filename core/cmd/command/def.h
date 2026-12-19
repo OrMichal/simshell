@@ -12,6 +12,4 @@ typedef struct {
   bool allowed;
 } Command;
 
-DEFINE_RESULT_HEADER(Command)
-
 Command new_command(const char *name, CmdAction action);

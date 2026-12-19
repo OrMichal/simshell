@@ -4,7 +4,6 @@
 #include "../../token/def.h"
 
 DEFINE_LIST_HEADER(Token)
-DEFINE_RESULT_HEADER(TokenList)
 
-RESULT(str) read_input();
-RESULT(TokenList) tokenize_input(str *input);
+Error read_input(str *res);
+Error tokenize_input(str *input, TokenList *res);

@@ -12,8 +12,6 @@ typedef struct {
   size_t size;
 } String;
 
-DEFINE_RESULT_HEADER(String)
-
 String new_string(const char *str);
 String new_empty_string();
 void string_mut_append(String *str, const char *val);

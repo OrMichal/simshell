@@ -6,12 +6,13 @@
 DEFINE_LIST(Command)
 
 __attribute_warn_unused_result__
-RESULT(Command) list_command_get(const CommandList *self, str name) {
+Error list_command_get(const CommandList *self, str name, Command *res) {
     for (size_t i = 0; i < self->len; i++) {
         if (strcmp(name.raw, self->data[i].name.raw) == 0) {
-            return RESULT_OK(Command, self->data[i]);
+                *res = self->data[i];
+                return error_none;
         }
     }
 
-    return RESULT_ERR(Command, error_not_found);
+    return error_not_found;
 }

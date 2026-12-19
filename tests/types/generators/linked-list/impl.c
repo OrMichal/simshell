@@ -1,28 +1,36 @@
 #include "def.h"
 #include <assert.h>
+#include <stdio.h>
 
 DEFINE_LINKED_LIST(int)
 
 #define __TEST__
 void test_linked_list() {
-    LINKED_LIST(int) list = NEW_LINKED_LIST(int);
-    LINKED_LIST_ADD(int, &list, 10);
+    intLinkedList list = new_intLinkedList();
+    intLinkedList_add(&list, 10);
 
     assert(list.head->value == 10 && list.head->next == NULL);
     assert(list.tail->value == 10 && list.tail->next == NULL);
 
-    LINKED_LIST_ADD(int, &list, 11);
-    LINKED_LIST_ADD(int, &list, 12);
+    intLinkedList_add(&list, 11);
+    intLinkedList_add(&list, 12);
 
-    assert(list.tail->value == 12 && list.head->next->value == 1);
+    assert(list.tail->value == 12 && list.head->next->value == 11);
 
-    LINKED_LIST_REMOVE(int, &list, list.head);
+    Error err = intLinkedList_remove(&list, list.head);
+    if (err != error_none) {
+            exit(1);
+    }
 
     assert(list.head->value == 11 && list.tail->value == 12);
 
-    LINKED_LIST_REMOVE(int, &list, list.tail);
+    err = intLinkedList_remove(&list, list.tail);
+    if (err != error_none) {
+            exit(1);
+    }
+
     assert(list.head->value == 11 && list.tail->value == 11);
 
-    DELETE_LINKED_LIST(int, &list);
+    delete_intLinkedList(&list);
 }
 #undef __TEST__

@@ -17,17 +17,21 @@ str new_str(const char *val) {
 }
 
 str new_str_varg(const char *first, ...) {
-    String str = new_empty_string();
+    String buff = new_empty_string();
     va_list args;
     va_start(args, first);
 
     const char *curr = first;
     while (curr != NULL) {
-        string_mut_append(&str, curr);
+        string_mut_append(&buff, curr);
         curr = va_arg(args, const char *);
     }
 
-    return new_str(str.data);
+    str res = new_str(buff.data);
+    delete_mut_string(&buff);
+
+    va_end(args);
+    return res;
 }
 
 void delete_str(str *slice) {
@@ -52,18 +56,21 @@ bool str_eq(str *__lhs, str *__rhs) {
     return strcmp(__lhs->raw, __rhs->raw) == 0;
 }
 
-LIST(str) str_split(str *__slice, char delim) {
+strList str_split(str *__slice, char delim) {
     String buff = new_empty_string();
-    LIST(str) res = NEW_LIST(str);
+    strList res = new_strList();
 
     for (size_t i = 0; i < __slice->length; i++) {
         if (__slice->raw[i] != delim) {
             string_mut_add(&buff, __slice->raw[i]);
         } else {
-            LIST_ADD(str, &res, new_str(buff.data));
+            strList_add(&res, new_str(buff.data));
+            delete_mut_string(&buff);
             buff = new_empty_string();
         }
     }
+    strList_add(&res, new_str(buff.data));
+    delete_mut_string(&buff);
 
     return res;
 }

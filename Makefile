@@ -51,7 +51,7 @@ test: $(TEST_TARGET)
 	./$(TEST_TARGET) --test
 
 $(TEST_TARGET): $(TEST_OBJS)
-	$(CC) $^ $(SANFLAGS) $(LDFLAGS_SAN) -o $@
+	$(CC) $^ $(SANFLAGS)  $(LDFLAGS_SAN) -o $@
 
 $(BUILD_DIR)/test/%.o: %.c
 	@mkdir -p $(dir $@)

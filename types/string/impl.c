@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdio.h>
 
-DEFINE_RESULT(String)
+DEFINE_LIST(str)
 
 void string_mut_resize(String *str) {
     size_t new_size = str->size << 1;
@@ -68,7 +68,7 @@ void string_mut_add(String *str, char c) {
 }
 
 strList string_split(String *str, char delimiter) {
-    LIST(str) slices = NEW_LIST(str);
+    strList slices = new_strList();
 
     String buffer = new_empty_string();
     for (size_t i = 0; i < str->len; i++) {
@@ -81,7 +81,7 @@ strList string_split(String *str, char delimiter) {
     }
 
     if (strcmp(buffer.data, "") != 0) {
-        LIST_ADD(str, &slices, new_str(buffer.data));
+        strList_add(&slices, new_str(buffer.data));
     }
 
     return slices;
