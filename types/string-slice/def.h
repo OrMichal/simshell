@@ -22,3 +22,5 @@ void delete_str(str *slice);
 str new_str_varg(const char *fmt, ...);
 bool str_eq(str *__lhs, str *__rhs);
 strList str_split(str *__slice, char delim);
+bool str_contains(str *__str, char c);
+bool str_contains_chars(str *__str, char __chars[]);

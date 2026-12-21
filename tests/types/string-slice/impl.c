@@ -58,3 +58,21 @@ void test_string_slice_split() {
         delete_str(&slice);
 }
 #undef __TEST__
+
+#define __TEST__
+__attribute__((visibility("hidden")))
+void test_string_slice_contains() {
+        str slice = new_str("abalwdkjfaklsdjf.lkasdjfjflkjfas");
+
+        assert(str_contains(&slice, '.'));
+        delete_str(&slice);
+
+        slice = new_str("awdkljflkwasdsjflak\"sd.jfl\"kasdjf");
+        assert(!str_contains(&slice, '.'));
+        delete_str(&slice);
+
+        slice = new_str("ls(-l, -s).pipe<grep('.txt$')>");
+        assert(str_contains_chars(&slice, ".()"));
+        delete_str(&slice);
+}
+#undef __TEST__

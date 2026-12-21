@@ -1,9 +1,15 @@
 #include "def.h"
 #include <stdio.h>
 
-void command_exit(AppContext *ctx, ArgsList args) { ctx->is_running = true; }
+Error command_exit(AppContext *ctx, ArgsList args) {
+        ctx->is_running = false;
 
-void command_help(AppContext *ctx, ArgsList args) {
+        return error_none;
+}
+
+Error command_help(AppContext *ctx, ArgsList args) {
         printf("There is no help for you.\n");
         printf("This is a simple shell :(\n");
+
+        return error_none;
 }

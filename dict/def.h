@@ -3,16 +3,14 @@
 #include "../utils/generators/list/def.h"
 #include "../core/cmd/command-list/def.h"
 #include "../types/string-slice/def.h"
-#include "../lexer/grammar/operator/def.h"
+#include "../parsers/grammar/operator/def.h"
+#include "../types/trie/def.h"
 
 typedef struct {
-    CommandList internal_commands;
-    OperatorList operators;
+        OperationTRIE trie;
 } TokenDictionary;
 
 TokenDictionary get_token_dictionary();
-void token_dictionary_set_internal_commands(TokenDictionary *dict);
-void token_dictionary_set_operators(TokenDictionary *dict);
-
-Error token_dictionary_find_command(TokenDictionary *dict, str name, Command *res);
-Error token_dictionary_find_operator(TokenDictionary *dict, str name, Operator *res);
+void delete_token_dictionary(TokenDictionary *self);
+void token_dictionary_set_operations(TokenDictionary *dict);
+Error token_dictionary_find_operation(TokenDictionary *self, str *__name, CmdAction *__action, OpTrieSearchApprox *__approx);

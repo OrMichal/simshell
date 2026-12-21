@@ -8,3 +8,4 @@ typedef struct {
 } AppContext;
 
 AppContext default_app_context();
+void delete_app_ctx(AppContext *self);

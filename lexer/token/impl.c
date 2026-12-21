@@ -1,28 +1,19 @@
 #include "def.h"
 
-Token new_text_token(str val) {
+Token new_text_token(str *val) {
     Token t;
 
     t.token_type = token_type_string;
-    t.text = val;
+    t.text = new_str(val->raw);
 
     return t;
 }
 
-Token new_command_token(str val) {
+Token new_command_token(CmdAction action) {
     Token t;
 
     t.token_type = token_type_command;
-    t.text = val;
-
-    return t;
-}
-
-Token new_argument_token(str val) {
-    Token t;
-
-    t.token_type = token_type_argument;
-    t.text = val;
+    t.action = action;
 
     return t;
 }

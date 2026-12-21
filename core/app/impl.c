@@ -1,16 +1,19 @@
-#include "../../lexer/parsers/input/def.h"
 #include "def.h"
 #include "app-context/def.h"
+#include "../../types/string/def.h"
 #include <stdio.h>
 
-Error execute(str *input, AppContext *ctx) {
-        TokenList tokens;
-    Error err = tokenize_input(input, &tokens);
-    if (err != error_none) {
-        return err;
-    }
+str read_input() {
+        String buff = new_empty_string();
+        char c;
+        while ((c = getchar()) != '\0') {
+                string_mut_add(&buff, c);
+        }
 
-    return error_none;
+        str res = new_str(buff.data);
+        delete_mut_string(&buff);
+
+        return res;
 }
 
 void app_run(AppContext *ctx) {
@@ -19,11 +22,8 @@ void app_run(AppContext *ctx) {
 
     while (ctx->is_running) {
         printf("> ");
-        str inp;
-        Error err = read_input(&inp);
-        if (err != error_none) {
-            printf("An error occured during input parsing!\n");
-        }
+        str inp = read_input();
+
         printf("received: '%s'\n", inp.raw);
     }
 }

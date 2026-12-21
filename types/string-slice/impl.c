@@ -74,3 +74,40 @@ strList str_split(str *__slice, char delim) {
 
     return res;
 }
+
+bool str_contains(str *__str, char __c) {
+        bool should_check = true;
+        for (size_t i = 0; i < __str->length; i++) {
+                if (should_check && __str->raw[i] == '"') {
+                        should_check = false;
+                } else if (!should_check && __str->raw[i] == '"') {
+                        should_check = true;
+                }
+
+                if (__str->raw[i] == __c && should_check) {
+                        return true;
+                }
+        }
+
+        return false;
+}
+
+bool str_contains_chars(str *__str, char *__chars) {
+        bool should_check = true;
+        size_t n = strlen(__chars);
+        for (size_t i = 0; i < __str->length; i++) {
+                if (should_check && __str->raw[i] == '"') {
+                        should_check = false;
+                } else if (!should_check && __str->raw[i] == '"') {
+                        should_check = true;
+                }
+
+                for (size_t j = 0; j < n && should_check; j++) {
+                        if (__str->raw[i] == __chars[j]) {
+                                return true;
+                        }
+                }
+        }
+
+        return false;
+}

@@ -13,6 +13,10 @@ SRCS := $(shell find . -name '*.c' -not -path './build/*' -not -path './tests/*'
 TEST_SRCS := \
 	$(shell find tests -name '*.c' 2>/dev/null) \
 	$(shell find types -name '*.c' 2>/dev/null) \
+	$(shell find parsers -name '*.c' 2>/dev/null) \
+	$(shell find lexer -name '*.c' 2>/dev/null) \
+	$(shell find core -name '*.c' 2>/dev/null) \
+	$(shell find dict -name '*.c' 2>/dev/null) \
 	main.c
 
 # Objektové a dependency soubory
