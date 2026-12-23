@@ -17,6 +17,7 @@ TEST_SRCS := \
 	$(shell find lexer -name '*.c' 2>/dev/null) \
 	$(shell find core -name '*.c' 2>/dev/null) \
 	$(shell find dict -name '*.c' 2>/dev/null) \
+	$(shell find interpretor -name '*.c' 2>/dev/null) \
 	main.c
 
 # Objektové a dependency soubory

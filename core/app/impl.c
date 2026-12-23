@@ -11,6 +11,8 @@ str read_input(AppContext *__ctx) {
                 string_mut_add(&buff, c);
         }
 
+        string_delete_whitespaces(&buff);
+
         str res = new_str(buff.data);
         delete_mut_string(&buff);
 
@@ -24,11 +26,12 @@ void app_run(AppContext *ctx) {
     InterpretorMetaData inter = new_interpretor_metadata();
 
     while (ctx->is_running) {
-        printf("> ");
+        printf("%s |> ", ctx->PWD.raw);
         str inp = read_input(ctx);
         ExecutionReport report = interpretor_execute(&inter, ctx, &inp);
+        print_execution_report(&report);
 
-        printf("received: '%s'\n", inp.raw);
+        printf("\n");
 
         delete_execution_report(&report);
         delete_str(&inp);

@@ -14,6 +14,8 @@ void test_string() {
     test_string_add();
     test_string_append();
     test_string_slice_list();
+    test_string_trimming();
+
     printf("String tests passed!\n");
 }
 #undef __TEST__

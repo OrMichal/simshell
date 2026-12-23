@@ -5,3 +5,5 @@
 
 Error command_exit(AppContext *ctx, ArgsList *args);
 Error command_help(AppContext *ctx, ArgsList *args);
+Error command_cd(AppContext *__ctx, ArgsList *args);
+Error command_invalid(AppContext *__ctx, ArgsList *args);

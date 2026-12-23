@@ -2,6 +2,7 @@
 #include "../../types/string-slice/def.h"
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include <stdio.h>
 
 DEFINE_LIST(str)
@@ -88,8 +89,23 @@ strList string_split(String *str, char delimiter) {
 }
 
 void string_delete_whitespaces(String *self) {
-        int q_brack = 0;
+        bool brack = false;
+        String buff = new_empty_string();
+
         for (size_t i = 0; i < self->len; i++) {
-                
+                if (self->data[i] == '\"') {
+                        brack = !brack;
+                        string_mut_add(&buff, '"');
+                        continue;
+                }
+
+                if (!brack && isspace(self->data[i])) {
+                        continue;
+                }
+
+                string_mut_add(&buff, self->data[i]);
         }
+
+        delete_mut_string(self);
+        *self = buff;
 }

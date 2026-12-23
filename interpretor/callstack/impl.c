@@ -1,6 +1,7 @@
 #include "def.h"
 #include "../../parsers/ast/def.h"
 #include "../../interpretor/instruction/def.h"
+#include "../../core/commands/base/def.h"
 
 DEFINE_LINKED_LIST(Instruction)
 
@@ -51,11 +52,14 @@ void build_instruction_callstack(TokenASTNode_t *node, InstructionCallstack *sta
         ArgsList args = new_args_list();
         for (size_t i = 0; i < len; i++) {
                 Token *tk = &node->children->data[i].token;
-                if (tk->token_type != token_type_command)
+                if (tk->token_type != token_type_command) {
                         args_list_mut_add(&args, token_to_str(tk));
+                }
         }
 
-        instruction_callstack_push(stack, new_instruction(node->token.action, &args));
+        CmdAction cmd = node->token.action ? node->token.action : command_invalid;
+
+        instruction_callstack_push(stack, new_instruction(cmd, &args));
 
         for (size_t i = len; i > 0; i--) {
                 build_instruction_callstack(&node->children->data[i], stack);
@@ -63,6 +67,8 @@ void build_instruction_callstack(TokenASTNode_t *node, InstructionCallstack *sta
 }
 
 Error evaluate_instruction_callstack(InstructionCallstack *self, AppContext *__ctx, InterpretorMetaData *__meta_data) {
+        if (!self->data.head) return error_nullptr_argument;
+
         Instruction inst;
         while (instruction_callstack_pop(self, &inst) != error_invalid_operation) {
                 return execute_instruction(&inst, __meta_data, __ctx);

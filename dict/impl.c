@@ -10,6 +10,11 @@ void token_dictionary_set_operations(TokenDictionary *dict) {
         op_trie_add(&dict->trie, &name, command_help);
 
         delete_str(&name);
+
+        name = new_str("cd");
+        op_trie_add(&dict->trie, &name, command_cd);
+
+        delete_str(&name);
 }
 
 void delete_token_dictionary(TokenDictionary *self) {
@@ -28,8 +33,10 @@ TokenDictionary get_token_dictionary() {
 
 Error token_dictionary_find_operation(TokenDictionary *self, str *__name, CmdAction *__action, OpTrieSearchApprox *__approx) {
         OperationTRIENode_t node;
-        if (op_trie_find_node(&self->trie, __name, &node, __approx) != error_none) {
-                return error_not_found;
+        Error err = op_trie_find_node(&self->trie, __name, &node, __approx);
+
+        if (err != error_none) {
+
         }
 
         *__action = node.action;

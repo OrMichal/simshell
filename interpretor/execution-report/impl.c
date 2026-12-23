@@ -63,7 +63,7 @@ void print_execution_report(ExecutionReport *self) {
         if (self->error == error_none) return;
 
         str err_msg = get_interpretor_err(&self->error);
-        str cause_name = get_cause_str(self->cause);
+        str cause_name = self->cause ? get_cause_str(self->cause) : new_str("unknown");
 
         printf("%s\n", err_msg.raw);
         printf("\n");

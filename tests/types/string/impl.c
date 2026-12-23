@@ -54,3 +54,43 @@ void test_string_append() {
     delete_mut_string(&str);
 }
 #undef __TEST__
+
+#define __TEST__
+__attribute__((visibility("hidden")))
+void test_string_trimming() {
+        String str = new_string("exit( )");
+
+        string_delete_whitespaces(&str);
+        assert(strcmp(str.data, "exit()") == 0);
+
+        delete_mut_string(&str);
+
+        str = new_string("exit(\" this is protected \")");
+
+        string_delete_whitespaces(&str);
+        assert(strcmp(str.data, "exit(\" this is protected \")") == 0);
+
+        delete_mut_string(&str);
+
+        str = new_string("test(\" this is protected \",                              this     is       not       pro    tec    ted     ,     c)");
+
+        string_delete_whitespaces(&str);
+        assert(strcmp(str.data, "test(\" this is protected \",thisisnotprotected,c)") == 0);
+
+        delete_mut_string(&str);
+
+        str = new_string("               e              x               i                    t                 ()");
+
+        string_delete_whitespaces(&str);
+        assert(strcmp(str.data, "exit()") == 0);
+
+        delete_mut_string(&str);
+
+        str = new_string("               e              x               i                    t                 (\" hello \"    ,         a    b c)");
+
+        string_delete_whitespaces(&str);
+        assert(strcmp(str.data, "exit(\" hello \",abc)") == 0);
+
+        delete_mut_string(&str);
+}
+#undef __TEST__

@@ -40,12 +40,19 @@ ExecutionReport interpretor_execute(InterpretorMetaData *self, AppContext *__ctx
 
         Error err = build_ast(__inp, __ctx, &ast, &approx, &error_node);
         if (err != error_none) {
+                delete_ast(&ast);
                 return handle_execution_error(&approx, &error_node, err);
         }
 
         InstructionCallstack callstack = new_instruction_callstack();
         build_instruction_callstack(ast.root, &callstack);
         err = evaluate_instruction_callstack(&callstack, __ctx, self);
+
+        if (err == error_nullptr_argument) {
+                delete_ast(&ast);
+                delete_instruction_callstack(&callstack);
+                return new_execution_report(err, new_str("syntax error"), NULL);
+        }
 
         delete_instruction_callstack(&callstack);
         delete_ast(&ast);

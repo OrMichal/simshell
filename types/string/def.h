@@ -19,3 +19,4 @@ void string_mut_add(String *str, char c);
 void string_mut_resize(String *str);
 void delete_mut_string(String *str);
 strList string_split(String *str, char delimiter);
+void string_delete_whitespaces(String *self);
