@@ -57,7 +57,7 @@ strList str_split_functions(str *__str) {
 }
 
 [[nodiscard("Return value not handled")]]
-Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchApprox *__approx) {
+Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchApprox *__approx, ASTNode *__error_node) {
         if (!__node) return error_nullptr_argument;
 
         InputType inp_type = get_input_type(inp);
@@ -72,9 +72,10 @@ Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchAppr
 
         if (functions.len > 1) {
                 for (size_t i = 0; i < functions.len && functions.len > 1; i++) {
-                        Error err = build_ast_rec(&functions.data[i], ctx, __node, __approx);
+                        Error err = build_ast_rec(&functions.data[i], ctx, __node, __approx, __error_node);
                         if (err != error_none) {
                                 delete_cleanup_list_str(&functions, delete_str);
+                                *__error_node = *__node;
                                 return err;
                         }
                 }
@@ -91,6 +92,7 @@ Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchAppr
         if (token_dictionary_find_operation(ctx->dict, &op_name, &action, __approx) != error_none) {
                 delete_function(&fn);
                 delete_str(&op_name);
+                *__error_node = *__node;
                 return error_undeclared_operation;
         }
 
@@ -115,9 +117,10 @@ Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchAppr
         }
 
         for (size_t i = 0; i < fn.args.len; i++) {
-                Error err = build_ast_rec(&fn.args.data[i], ctx, &list->data[first + 1], __approx);
+                Error err = build_ast_rec(&fn.args.data[i], ctx, &list->data[first + 1], __approx, __error_node);
                 if (err != error_none) {
                         delete_function(&fn);
+                        *__error_node = list->data[first + 1];
                         return err;
                 }
         }
@@ -126,6 +129,6 @@ Error build_ast_rec(str *inp, AppContext *ctx, ASTNode *__node, OpTrieSearchAppr
         return error_none;
 }
 
-Error build_ast(str *__inp, AppContext *__ctx, TokenAST *__res, OpTrieSearchApprox *__approx) {
-        return build_ast_rec(__inp, __ctx, __res->root, __approx);
+Error build_ast(str *__inp, AppContext *__ctx, TokenAST *__res, OpTrieSearchApprox *__approx, ASTNode *__error_node) {
+        return build_ast_rec(__inp, __ctx, __res->root, __approx, __error_node);
 }

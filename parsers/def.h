@@ -9,5 +9,5 @@ typedef enum {
         input_type_argument = 4
 } InputType;
 
-Error build_ast(str *__inp, AppContext *__ctx, TokenAST *__res, OpTrieSearchApprox *__approx);
+Error build_ast(str *__inp, AppContext *__ctx, TokenAST *__res, OpTrieSearchApprox *__approx, ASTNode *__error_node);
 InputType get_input_type(str *__inp);

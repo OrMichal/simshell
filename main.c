@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "core/app/app-context/def.h"
 
 #ifndef START_TEST
 #include "dict/def.h"
@@ -23,6 +24,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
         TokenDictionary dict = get_token_dictionary();
         ctx.dict = (void *)(&dict);
         app_run(&ctx);
+        delete_app_ctx(&ctx);
 #endif
 
         return EXIT_SUCCESS;

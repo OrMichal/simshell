@@ -68,8 +68,9 @@ static bool run_case(AppContext *ctx, const char *input, const Expected *want) {
         TokenAST ast = {.root = &root};
         OpTrieSearchApprox approx;
         str in = new_str(input);
+        ASTNode err_node;
 
-        Error err = build_ast(&in, ctx, &ast, &approx);
+        Error err = build_ast(&in, ctx, &ast, &approx, &err_node);
         if (err != error_none) {
                 printf("\tbuild_ast: error %d\n", err);
         }

@@ -4,7 +4,7 @@
 #include "../../../types/string-slice/def.h"
 #include "../args-list/def.h"
 
-typedef Error (*CmdAction)(AppContext *, ArgsList);
+typedef Error (*CmdAction)(AppContext *, ArgsList *);
 
 typedef struct {
   str name;

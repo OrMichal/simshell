@@ -86,3 +86,10 @@ strList string_split(String *str, char delimiter) {
 
     return slices;
 }
+
+void string_delete_whitespaces(String *self) {
+        int q_brack = 0;
+        for (size_t i = 0; i < self->len; i++) {
+                
+        }
+}

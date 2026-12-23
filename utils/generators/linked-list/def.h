@@ -28,14 +28,21 @@
     }\
     \
     void delete_##T##LinkedListNodes(T##LinkedList *self, T##LinkedListNode_t *item) { \
-        if (!item->next) {\
+        if (!item->next || !self) {\
             return;\
         }\
         delete_##T##LinkedListNodes(self, item->next);\
         free(item);\
     }\
     void delete_##T##LinkedList(T##LinkedList *self) {\
+        if (!self) return;\
         delete_##T##LinkedListNodes(self, self->head);\
+        free(self->tail);\
+    }\
+    void delete_cleanup_##T##LinkedList(T##LinkedList *self, void (*clean_up)(T *)) {\
+        if (!self) return;\
+        delete_##T##LinkedListNodes(self, self->head);\
+        clean_up(&self->tail->value);\
         free(self->tail);\
     }\
     \
@@ -80,4 +87,33 @@
                 }\
                 free(curr);\
                 return error_none;\
-        }
+        }\
+        [[nodiscard]]\
+        Error T##LinkedList_cleanup_remove(T##LinkedList *self, T##LinkedListNode_t *item, void (*cleanup_fn)(T *val)) { \
+                if (!self || !item) {\
+                        return error_nullptr_argument;\
+                }\
+                \
+                T##LinkedListNode_t *curr = self->head;\
+                T##LinkedListNode_t *prev = NULL;\
+                \
+                while (curr && curr != item) {\
+                        prev = curr;\
+                        curr = curr->next;\
+                }\
+                \
+                if (self->tail == item) {\
+                        self->tail = prev;\
+                }\
+                if (!curr) {\
+                        return error_not_found;\
+                }\
+                if (!prev) {\
+                        self->head = curr->next;\
+                } else {\
+                        prev->next = curr->next;\
+                }\
+                cleanup_fn(&curr->value);\
+                free(curr);\
+                return error_none;\
+        }\

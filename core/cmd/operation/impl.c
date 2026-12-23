@@ -9,6 +9,6 @@ Operation new_operation(const char *__name, CmdAction __action) {
         return op;
 }
 
-Error evaluate_operation(Operation *__op, ArgsList *args, AppContext *ctx) {
-        return __op->action(ctx, *args);
+Error evaluate_operation(Operation *__op, ArgsList *args, AppContext *ctx, Token *__return_value) {
+        return __op->action(ctx, args);
 }

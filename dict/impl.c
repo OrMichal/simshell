@@ -4,6 +4,10 @@
 void token_dictionary_set_operations(TokenDictionary *dict) {
         str name = new_str("exit");
         op_trie_add(&dict->trie, &name, command_exit);
+        delete_str(&name);
+
+        name = new_str("help");
+        op_trie_add(&dict->trie, &name, command_help);
 
         delete_str(&name);
 }

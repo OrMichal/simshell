@@ -13,6 +13,8 @@ typedef struct {
     };
 } Token;
 
+Token empty_token();
 Token new_number_token(int val);
 Token new_text_token(str *val);
 Token new_command_token(CmdAction action);
+str token_to_str(Token *self);
